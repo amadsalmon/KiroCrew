@@ -142,6 +142,8 @@ const ALL_TARGETS: readonly RefreshTarget[] = [
   // value to mint a new key. This also covers external/CLI config writes.
   { queryKey: ['resolved-model'] },
   { queryKey: ['agent-resolved-model'] },
+  // The model an unset Title Model inherits is resolved the same way.
+  { queryKey: ['title-prompt'] },
   ...ARTIFACT_TARGETS,
   MCP_SERVERS_TARGET,
 ]

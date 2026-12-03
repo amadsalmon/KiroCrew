@@ -192,6 +192,7 @@ from kiro_crew.session_parts.policy import (  # noqa: F401
     BACKGROUND_KEY,
     HEARTBEAT_KEY,
     POOL_DECISIONS,
+    _background_session_model,
     _bg_runtime_backends,
     _compact_result_wait_secs,
     _resolve_allocation_crew_identity,

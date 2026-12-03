@@ -423,6 +423,30 @@ def _session_model(
     return model or None
 
 
+def _background_session_model(cfg: "KiroCrewConfig") -> str:
+    """The model the persistent ``_bg`` session starts on, ``""`` when the backend picks.
+
+    ``session_background.get_bg_session`` starts that session on
+    :data:`BACKGROUND_AGENT` with no model override, by one of two paths:
+
+    - on a backend in :func:`_bg_runtime_backends`, the shared runtime sends no
+      model, so the host starts on the background agent spec's own ``model``
+      (the Background pin the spec is written with, or ``auto``);
+    - on any other backend, the provider factory selects the model with
+      ``acp_effective_model``, which also reads ``templates.<agent>.model``,
+      scopes every pin to that backend and answers the id that backend is sent.
+
+    A call that passes no model of its own (``run_bg_oneliner`` with
+    ``model=None``) runs on this model. Blocking I/O (reads the agent spec): call
+    in an executor.
+    """
+    from kiro_crew.config.loader import KiroCrewConfig, normalize_agent_model
+
+    if cfg.agent.acp_backend in _bg_runtime_backends():
+        return normalize_agent_model(KiroCrewConfig._resolve_named_agent_model(BACKGROUND_AGENT))
+    return cfg.acp_effective_model(BACKGROUND_AGENT, None)
+
+
 # Named by the path callers import them from: a class renders as
 # ``module.qualname`` in reprs, pickles and tracebacks, so this module's name
 # must not leak into them.

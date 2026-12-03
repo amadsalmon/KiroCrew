@@ -26,6 +26,18 @@ import type { ClientTransport } from './transport'
  *  attached file, `images` those showing an image, `links` those with a web link. */
 export type ChatHistoryKind = '' | 'files' | 'images' | 'links' | 'videos' | 'pdfs' | 'html' | 'widgets' | 'pinned'
 
+/** `GET /api/chat/title-prompt`: the built-in instructions that
+ *  `dashboard.title_instructions` replaces, that setting's length cap, the
+ *  first-title and refresh prompts, each split around its instructions slot, and
+ *  `inherited_model`, the model a title runs on while `agent.role_models.title`
+ *  is unset (empty: the backend's own choice). */
+export interface TitlePrompt {
+  default_instructions: string
+  max_chars: number
+  prompts: { before: string; after: string }[]
+  inherited_model: string
+}
+
 export interface ChatHistorySearchParams {
   q?: string
   kind?: ChatHistoryKind
@@ -518,6 +530,8 @@ export function createChatEndpoints({ post, put, del, patch, j, jAccepted, jfetc
     yoloAck: () => fetch('/api/chat/yolo-ack').then(j) as Promise<{ acknowledged: boolean }>,
     /** Record (or, with `false`, clear) the owner's YOLO confirmation acknowledgement; a browser's own `mc-yolo-ack` is untouched. */
     setYoloAck: (acknowledged: boolean) => put('/api/chat/yolo-ack', { acknowledged }).then(j) as Promise<{ acknowledged: boolean }>,
+    /** Owner only. */
+    titlePrompt: () => fetch('/api/chat/title-prompt').then(j) as Promise<TitlePrompt>,
     generateTitle: (slot: string) => post('/api/chat/slots/' + encodeURIComponent(slot) + '/generate-title').then(j),
     resolveNavLinks: (links: { url: string; context: string }[]) => post('/api/chat/nav/resolve-links', { links }).then(j) as Promise<{ summaries: string[] }>,
     renameSlot: (slot: string, title: string) => patch('/api/chat/slots/' + encodeURIComponent(slot) + '/title', { title }).then(j),

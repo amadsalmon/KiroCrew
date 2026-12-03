@@ -19180,6 +19180,13 @@
         "title_refresh_every_turns": "Intervallo di aggiornamento dei titoli automatici (turni)",
         "title_refresh_every_turns_desc": "Predefinito mantiene la pianificazione integrata (turni 8 e 24). Ogni aggiornamento consuma token.",
         "title_refresh_every_turns_hint": "Ricontrolla il titolo generato automaticamente di una sessione a ogni intervallo dei tuoi turni e rinomina la sessione quando il suo argomento è cambiato. L'intervallo più breve è di 4 turni. Un titolo che hai rinominato tu non cambia mai.",
+        "title_model": "Modello dei titoli",
+        "title_model_hint": "Il modello su cui girano i titoli delle chat della dashboard. Se non impostato, usano lo stesso modello del resto del lavoro in background, e l’opzione non impostata lo indica. Scegli un modello per far girare solo i titoli su di esso.",
+        "title_instructions": "Istruzioni dei titoli",
+        "title_instructions_hint": "Come deve leggersi il titolo di una chat della dashboard, con parole tue, per esempio «Inizia con il nome del repository, poi un verbo». Sostituiscono solo lo stile integrato, per il primo titolo e ogni aggiornamento. Un titolo di più di 12 parole (24 caratteri in cinese, giapponese o thailandese) o scritto come una frase non viene usato, e uno di più di 80 caratteri viene tagliato. Le regole mostrate in Vedi il prompt completo restano fisse, e un titolo che hai rinominato tu non cambia mai.",
+        "failed_to_load_title_instructions": "Impossibile caricare le istruzioni dei titoli",
+        "failed_to_save_title_instructions": "Impossibile salvare le istruzioni dei titoli",
+        "title_prompt_refresh_failed": "Non è stato possibile aggiornare il prompt completo e l’opzione non impostata del modello dei titoli, quindi potrebbero non essere aggiornati.",
         "title_refresh_default": "Predefinito",
         "failed_to_save_title_refresh": "Impossibile salvare l'impostazione di aggiornamento dei titoli",
         "sessions_per_creator": "Sessioni per creatore",
@@ -19314,6 +19321,10 @@
         "optimize_prompt_model_hint": "Il modello su cui viene eseguito “Ottimizza il prompt”. 'Come in background' lo esegue sul modello usato dal tuo lavoro in background; scegli un modello per eseguire solo Ottimizza il prompt su di esso.",
         "optimize_prompt_effort": "Sforzo di Ottimizza il prompt",
         "optimize_prompt_effort_hint": "Lo sforzo di ragionamento con cui viene eseguito “Ottimizza il prompt”. 'Come in background' usa il tuo sforzo in background della scheda Modello. Si applica solo ai modelli capaci di ragionamento.",
+        "same_as_background_model": "Come in background ({{model}})",
+        "same_as_background_auto": "Come in background (automatico)",
+        "same_as_background_effort": "Come in background ({{effort}})",
+        "same_as_background_model_default": "Come in background (predefinito del modello)",
         "same_as_background": "Come in background",
         "show_optimize_prompt": "Mostra Ottimizza il prompt",
         "show_optimize_prompt_desc": "Mostra “Ottimizza il prompt” nel menu del campo messaggio e permette a {{chord}} di ottimizzare ciò che hai scritto. Disattivalo per nasconderlo; anche Ottimizza prima di inviare resta disattivato.",
@@ -20217,6 +20228,11 @@
         "recordMetricsEgressLockedNameOff": "{{name}} (incluso in questa build)",
         "recordMetricsEgressLegacyName": "Il tuo collector (config.json)",
         "recordMetricsStatusUnavailable": "Impossibile caricare l'impostazione di registrazione delle metriche. L'interruttore resta bloccato finché non viene caricata."
+      },
+      "promptInstructionsEditor": {
+        "save": "Salva",
+        "reset_to_default": "Ripristina predefinito",
+        "see_the_full_prompt": "Vedi il prompt completo"
       },
       "postureDisclosure": {
         "filter": "Filtra {{label}}",

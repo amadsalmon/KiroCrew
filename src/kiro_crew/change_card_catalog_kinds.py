@@ -278,6 +278,7 @@ _CANNOT_WIDEN_SETTINGS: frozenset[str] = frozenset(
         "agent.role_models.optimizer",
         "agent.role_models.subagent",
         "agent.role_models.subagent_light",
+        "agent.role_models.title",
         "agent.soft_stop_budget_secs",
         "agent.tool_search",
         "auto_update",
@@ -328,6 +329,9 @@ _CANNOT_WIDEN_SETTINGS: frozenset[str] = frozenset(
         # by the gateway's launch grant, ever starts it. No value lets an agent launch anything.
         "dashboard.terminal.external_app",
         "dashboard.terminal.reuse_current",
+        # Text for the tool-free title turn only: it shapes a session's name and
+        # reaches no other prompt.
+        "dashboard.title_instructions",
         "dashboard.title_refresh_every_turns",
         "dashboard.unfiled_sessions_above_folders",
         "dashboard.update_nudge",

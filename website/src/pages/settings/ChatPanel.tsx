@@ -35,6 +35,7 @@ import { FollowDefaultModelAction } from './FollowDefaultModelAction'
 import { KIRO_MODEL_SETTINGS_URL, KiroHarnessFallbackNote } from './KiroHarnessFallbackNote'
 import { DefaultSessionFolderSetting } from './DefaultSessionFolderSetting'
 import { SessionsPerCreatorSetting } from './SessionsPerCreatorSetting'
+import { TitleInstructionsSetting } from './TitleInstructionsSetting'
 import { ShowAllBotsSessionsRow } from './ShowAllBotsSessionsRow'
 import { FeatureTipsList } from './FeatureTipsList'
 import { usePlainDiff } from '../../hooks/usePlainDiff'
@@ -298,7 +299,7 @@ export function ChatPanel({ basePath }: { basePath?: string } = {}) {
     memberEffortPinOverrides, showEffortPinNotice, resolvedEffortLabel, clearAgentEffortPinMut,
     clearAgentEffortPinError, shownOptimizerModel, optimizerModelOpts, optimizerModelLabels,
     optimizerModelMut, shownOptimizerEffort, optimizerEffortLabels, optimizerEffortSupported,
-    optimizerEffortMut,
+    optimizerEffortMut, shownTitleModel, titleModelOpts, titleModelLabels, titleModelMut,
   } = useChatPanelModelDefaults({
     qc, setPathSaveError, clearOwnPathError, overlay, dashCfg, mcCfg, optimisticConfigOpts,
     fallbackModel, shownFallbackModel, refusalFallbackModel, shownRefusalFallbackModel,
@@ -1321,6 +1322,16 @@ export function ChatPanel({ basePath }: { basePath?: string } = {}) {
             reserveWidthFor={[titleRefreshDefault, TITLE_REFRESH_MAX]}
             configKey="dashboard.title_refresh_every_turns"
           />
+          <SettingsSelect
+            label={i18nT('pages.settings.chatPanel.title_model')}
+            hint={i18nT('pages.settings.chatPanel.title_model_hint')}
+            value={shownTitleModel}
+            options={titleModelOpts}
+            optionLabels={titleModelLabels}
+            onChange={v => titleModelMut.mutate(v)}
+            disabled={!mcQ.isSuccess}
+          />
+          <TitleInstructionsSetting />
           <SettingsToggle label={i18nT('pages.settings.chatPanel.session_card_source_links')} hint={i18nT('pages.settings.chatPanel.session_card_source_links_desc')} checked={dashCfg.session_card_source_links} onChange={v => setDash({ session_card_source_links: v })} disabled={dashDisabled} />
           <SettingsSelect label={i18nT('pages.settings.chatPanel.session_title_lines')} hint={i18nT('pages.settings.chatPanel.session_title_lines_desc')} value={String(chatCfg.sessionTitleLines)} options={[...CARD_LINE_OPTIONS]} onChange={v => { const n = Number(v); if (isCardLineCount(n)) setChat('sessionTitleLines', n) }} />
           <SettingsToggle label={i18nT('pages.settings.chatPanel.session_card_agent_name')} hint={i18nT('pages.settings.chatPanel.session_card_agent_name_desc')} checked={chatCfg.showAgentNameOnCards} onChange={v => setChat('showAgentNameOnCards', v)} />

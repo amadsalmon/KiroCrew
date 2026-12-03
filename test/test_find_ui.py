@@ -667,10 +667,11 @@ def test_context_words_disambiguate_instead_of_losing_the_match(
     assert ids[0] == target, d["results"]
     assert rival not in ids
     # The model controls in the chat may follow (the chip, the bulk "change the
-    # model for all chats" item, and Default Model under Chat > Models); never
-    # the rival in another place.
+    # model for all chats" item, and Default Model and Title Model under
+    # Chat > Models); never the rival in another place.
     allowed = {target, "chat.model-picker", "sessions.list-menu.switch-model"}
-    assert set(ids) <= allowed | {"setting:chat.default-model"}, ids
+    chat_model_rows = {"setting:chat.default-model", "setting:chat.title-model"}
+    assert set(ids) <= allowed | chat_model_rows, ids
     assert d["ambiguous"] is False
 
 

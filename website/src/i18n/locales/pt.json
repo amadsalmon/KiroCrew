@@ -19180,6 +19180,13 @@
         "title_refresh_every_turns": "Intervalo de atualização dos títulos automáticos (turnos)",
         "title_refresh_every_turns_desc": "Padrão mantém o cronograma integrado (turnos 8 e 24). Cada atualização consome tokens.",
         "title_refresh_every_turns_hint": "Verifica de novo o título gerado automaticamente de uma sessão a cada intervalo dos seus turnos e renomeia a sessão quando o assunto mudou. O intervalo mais curto é de 4 turnos. Um título que você renomeou nunca muda.",
+        "title_model": "Modelo dos títulos",
+        "title_model_hint": "O modelo em que os títulos das conversas do painel são gerados. Sem definição, eles usam o mesmo modelo que o restante do trabalho em segundo plano, e a opção sem definição mostra qual é. Escolha um modelo para gerar só os títulos nele.",
+        "title_instructions": "Instruções dos títulos",
+        "title_instructions_hint": "Como o título de uma conversa do painel deve ficar, com suas palavras, por exemplo “Comece com o nome do repositório e depois um verbo”. Elas substituem só o estilo integrado, no primeiro título e em cada atualização. Um título com mais de 12 palavras (24 caracteres em chinês, japonês ou tailandês) ou escrito como uma frase não é usado, e um com mais de 80 caracteres é cortado. As regras mostradas em Ver o prompt completo continuam fixas, e um título que você renomeou nunca muda.",
+        "failed_to_load_title_instructions": "Falha ao carregar as instruções dos títulos",
+        "failed_to_save_title_instructions": "Falha ao salvar as instruções dos títulos",
+        "title_prompt_refresh_failed": "Não foi possível atualizar o prompt completo e a opção sem definição do modelo de títulos, então eles podem estar desatualizados.",
         "title_refresh_default": "Padrão",
         "failed_to_save_title_refresh": "Falha ao salvar a configuração de atualização de títulos",
         "sessions_per_creator": "Sessões por criador",
@@ -19314,6 +19321,10 @@
         "optimize_prompt_model_hint": "O modelo em que “Otimizar prompt” é executado. \"Igual ao segundo plano\" o executa no modelo que o seu trabalho em segundo plano usa; escolha um modelo para executar só Otimizar prompt nele.",
         "optimize_prompt_effort": "Esforço de Otimizar prompt",
         "optimize_prompt_effort_hint": "O esforço de raciocínio com que “Otimizar prompt” é executado. \"Igual ao segundo plano\" usa o seu esforço em segundo plano da aba Modelo. Aplica-se apenas a modelos com raciocínio.",
+        "same_as_background_model": "Igual ao segundo plano ({{model}})",
+        "same_as_background_auto": "Igual ao segundo plano (automático)",
+        "same_as_background_effort": "Igual ao segundo plano ({{effort}})",
+        "same_as_background_model_default": "Igual ao segundo plano (padrão do modelo)",
         "same_as_background": "Igual ao segundo plano",
         "show_optimize_prompt": "Mostrar Otimizar prompt",
         "show_optimize_prompt_desc": "Mostra “Otimizar prompt” no menu do campo de mensagem e deixa {{chord}} otimizar o que você digitou. Desative para ocultá-lo; Otimizar antes de enviar também fica desativado.",
@@ -20217,6 +20228,11 @@
         "recordMetricsEgressLegacyName": "Seu coletor (config.json)",
         "recordMetricsSaveRefusedEgress": "O registro não foi ativado: há coletores configurados, então ativá-lo aqui começaria a enviar métricas para fora desta máquina. Ative-o em config.json.",
         "recordMetricsStatusUnavailable": "Não foi possível carregar a configuração de gravação de métricas. O interruptor fica bloqueado até carregar."
+      },
+      "promptInstructionsEditor": {
+        "save": "Salvar",
+        "reset_to_default": "Restaurar padrão",
+        "see_the_full_prompt": "Ver o prompt completo"
       },
       "postureDisclosure": {
         "filter": "Filtrar {{label}}",

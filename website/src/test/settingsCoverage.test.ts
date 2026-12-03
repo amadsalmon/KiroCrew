@@ -67,6 +67,7 @@ function readPanel(file: string): string {
  */
 const UNMAPPED_PANELS: Record<string, string> = {
   'MemoryPanel.tsx': 'Settings > Memory, the memory page for Global memory and each bot: records, profile docs and backups, no config setting',
+  'PromptInstructionsEditor.tsx': "the shared prompt-instructions editor; each setting that mounts it (TitleInstructionsSetting.tsx) is mapped, and the extractor indexes the <PromptInstructionsEditor> use there as one input",
   'remoteCrewTunnelError.tsx': "a Remote Crew row's connect-failure text (one sentence, the raw error folded under it); zero controls, no setting",
   'BrowserEngineSection.tsx': "the Browser tab's Engine row under More (Harness and Chromium versions) with a Redownload action; status and one action, no setting of its own",
   'BrowserStatusCard.tsx': "the Browser tab's main card (browser, status dot, one state-dependent Install / Retry / Allow / Connect / Disconnect action); it reports the engine and holds no setting",
@@ -241,6 +242,10 @@ const WAIVED_BARE_CONTROLS: Record<string, { counts: BareCounts; reason: string 
   'SessionEnvironmentsCard.tsx': {
     counts: { input: 1, Input: 1 },
     reason: 'transient: the provider radio only chooses which provider section is shown, and is not persisted; the Sprites API token is a vault credential field with Save/Remove semantics, never a config value',
+  },
+  'PromptInstructionsEditor.tsx': {
+    counts: { textarea: 1 },
+    reason: "the editor's instructions text box -- part of a composite the extractor indexes whole at each use (chat.title-instructions)",
   },
   'ChatPanelLinkPatternsEditor.tsx': {
     counts: { Input: 2 },

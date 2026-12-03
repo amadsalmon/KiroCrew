@@ -9768,6 +9768,10 @@
         "optimize_prompt_model_hint": "The model “Optimize prompt” runs on. 'Same as Background' runs it on the model your background work uses; pick a model to run only Optimize prompt on it.",
         "optimize_prompt_effort": "Optimize Prompt Effort",
         "optimize_prompt_effort_hint": "The reasoning effort “Optimize prompt” runs at. 'Same as Background' uses your Background Effort under Model. Applies only on reasoning-capable models.",
+        "same_as_background_model": "Same as Background ({{model}})",
+        "same_as_background_auto": "Same as Background (Auto)",
+        "same_as_background_effort": "Same as Background ({{effort}})",
+        "same_as_background_model_default": "Same as Background (Model default)",
         "same_as_background": "Same as Background",
         "show_optimize_prompt": "Show Optimize Prompt",
         "show_optimize_prompt_desc": "Show “Optimize prompt” in the message input’s menu, and let {{chord}} optimize what you typed. Turn it off to hide it; Optimize Before Sending then stays off too.",
@@ -9801,6 +9805,13 @@
         "title_refresh_every_turns": "Auto-title refresh interval (turns)",
         "title_refresh_every_turns_desc": "Default is the built-in schedule (turns 8 and 24). Each refresh uses tokens.",
         "title_refresh_every_turns_hint": "Re-checks an auto-generated session title at each interval of your turns and renames the session when its topic has moved. The shortest interval is 4 turns. A title you renamed yourself never changes.",
+        "title_model": "Title Model",
+        "title_model_hint": "The model dashboard chat titles run on. Unset, they run on the same model as other background work, and the unset option names it. Pick a model to run only titles on it.",
+        "title_instructions": "Title Instructions",
+        "title_instructions_hint": "How a dashboard chat title should read, in your own words, for example “Start with the repo name, then a verb”. It replaces only the built-in style, for the first title and every refresh. A title longer than 12 words (24 characters in Chinese, Japanese or Thai) or written as a sentence is not used, and one longer than 80 characters is cut. The rules shown under See the full prompt stay fixed, and a title you renamed yourself never changes.",
+        "failed_to_load_title_instructions": "Failed to load the title instructions",
+        "failed_to_save_title_instructions": "Failed to save the title instructions",
+        "title_prompt_refresh_failed": "The full prompt and the Title Model’s unset option could not be refreshed, so they may be out of date.",
         "title_refresh_default": "Default",
         "failed_to_save_title_refresh": "Failed to save title refresh setting",
         "sessions_per_creator": "Sessions per creator",
@@ -10054,6 +10065,11 @@
         "recordMetricsEgressKiroOn": "Product usage metrics are being sent to Kiro telemetry.",
         "recordMetricsEgressWaitingOwn": "Your own collectors get nothing until telemetry.enabled: true is written in config.json.",
         "recordMetricsStatusUnavailable": "Could not load the metric-recording setting. The switch is locked until it loads."
+      },
+      "promptInstructionsEditor": {
+        "save": "Save",
+        "reset_to_default": "Reset to default",
+        "see_the_full_prompt": "See the full prompt"
       },
       "notificationsPanel": {
         "deliver_floor_all": "Every priority",

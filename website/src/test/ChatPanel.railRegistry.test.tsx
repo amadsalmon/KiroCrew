@@ -51,6 +51,8 @@ vi.mock('../api/client', () => ({
       dashboard: { user_role: 'other', user_role_other: 'SRE', user_technical_level: 'expert' },
     }),
     models: () => Promise.resolve([{ model_name: 'auto', description: 'Default' }]),
+    // The Title instructions editor renders once the built-in prompt loads.
+    titlePrompt: () => Promise.resolve({ default_instructions: 'Short title.', max_chars: 1000, prompts: [], inherited_model: '' }),
     patchConfig: () => Promise.resolve({}),
     updateDashboardConfig: () => Promise.resolve({}),
     updateVoiceConfig: () => Promise.resolve({}),

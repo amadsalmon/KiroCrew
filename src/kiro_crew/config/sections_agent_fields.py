@@ -141,8 +141,14 @@ def normalize_agent_model(model: object) -> str:
 # sub-agent work pins it here without changing the interactive chat default.
 # ``subagent_light`` is the tier a spawn marked ``light`` takes while
 # ``agent.subagent_light_tier`` is on. ``optimizer`` is what Optimize prompt runs
-# on; unset, it follows the background role.
-ROLE_MODEL_KEYS: tuple[str, ...] = ("background", "subagent", "subagent_light", "optimizer")
+# on; unset, it follows the background role. ``title`` is what the dashboard's
+# chat titles run on; unset, a title runs on the background session's model.
+#
+# ``agent.role_efforts`` takes every role but ``title``: a title runs at the
+# effort of the background session it is generated on, so a title effort would
+# be stored and never applied.
+ROLE_EFFORT_KEYS: tuple[str, ...] = ("background", "subagent", "subagent_light", "optimizer")
+ROLE_MODEL_KEYS: tuple[str, ...] = (*ROLE_EFFORT_KEYS, "title")
 
 # The kiro agents that run the "background" role: auto-titles, memory
 # consolidation, heartbeat polls. Named here rather than inline at the one place
@@ -174,7 +180,7 @@ def coerce_role_models(raw: object) -> dict[str, str]:
 def coerce_role_efforts(raw: object) -> dict[str, str]:
     """Normalize the per-role reasoning-effort map (agent.role_efforts).
 
-    Same role keys as :data:`ROLE_MODEL_KEYS`. Each value must be a concrete,
+    The role keys are :data:`ROLE_EFFORT_KEYS`. Each value must be a concrete,
     valid effort level; ``""`` / an invalid / non-string entry is dropped so the
     stored map carries only real pins — an absent role and an empty one both
     mean "inherit the chat default effort, then the provider/model default".
@@ -182,7 +188,7 @@ def coerce_role_efforts(raw: object) -> dict[str, str]:
     if not isinstance(raw, dict):
         return {}
     out: dict[str, str] = {}
-    for role in ROLE_MODEL_KEYS:
+    for role in ROLE_EFFORT_KEYS:
         val = raw.get(role)
         if isinstance(val, str) and val.strip() and is_valid_effort(val.strip()):
             out[role] = val.strip()

@@ -67,6 +67,7 @@ const {
   modelsMock,
   tipsStatusMock,
   tipsFeedbackMock,
+  titlePromptMock,
 } = vi.hoisted(() => ({
   dashboardConfigMock: vi.fn(),
   updateDashboardConfigMock: vi.fn(() => Promise.resolve({})),
@@ -81,7 +82,13 @@ const {
   ),
   tipsStatusMock: vi.fn(() => Promise.resolve({ enabled_config: true, opted_out: false })),
   tipsFeedbackMock: vi.fn(() => Promise.resolve({ ok: true })),
+  titlePromptMock: vi.fn(),
 }))
+
+/** `GET /api/chat/title-prompt` answering that an unset title runs on `inheritedModel`. */
+function titlePromptAnswer(inheritedModel: string) {
+  return Promise.resolve({ default_instructions: 'Short title.', max_chars: 1000, prompts: [], inherited_model: inheritedModel })
+}
 
 vi.mock('../api/client', () => ({
   api: {
@@ -92,6 +99,7 @@ vi.mock('../api/client', () => ({
     agentResolvedModel: () => Promise.resolve({ model: '', pinned: false }),
     patchConfig: patchConfigMock,
     models: modelsMock,
+    titlePrompt: titlePromptMock,
     voiceConfig: () => Promise.resolve({ enabled: false, voice: 'Ruth', engine: 'neural', rate: '100%', autoSpeak: false, aws_profile: '', region: '' }),
     sttConfig: () => Promise.resolve({ enabled: false, provider: '', model: '', available: false, streaming: false, transcribe_region: '', transcribe_profile: '', language_code: 'en-US', models: {}, language_codes: [] }),
     updateVoiceConfig: () => Promise.resolve({}),
@@ -209,6 +217,8 @@ beforeEach(() => {
   patchConfigMock.mockReset()
   tipsStatusMock.mockReset()
   tipsFeedbackMock.mockReset()
+  titlePromptMock.mockReset()
+  titlePromptMock.mockImplementation(() => titlePromptAnswer('') as never)
   // The model list health store and the models mock are module-global; a test
   // that drives a degraded / auth-required fetch must not leak that state into
   // the next. Reset both to the healthy default before each test.
@@ -1455,6 +1465,43 @@ describe('ChatPanel — Optimize prompt model and effort', () => {
       expect(screen.getByRole('combobox', { name: label })).toHaveTextContent('Same as Background')
     }
   )
+})
+
+describe('ChatPanel — Title model', () => {
+  it('PATCHes agent.role_models.title', async () => {
+    wrap('sessions')
+    await waitFor(() => expect(modelsMock).toHaveBeenCalled())
+    await openSelect('Title Model')
+    fireEvent.click(await screen.findByRole('option', { name: 'claude-opus-4.8' }))
+    await waitFor(() => expect(patchConfigMock).toHaveBeenCalledWith('agent.role_models.title', 'claude-opus-4.8'))
+  })
+
+  it.each([
+    ['claude-haiku-4.5', 'Same as Background (claude-haiku-4.5)'],
+    ['', 'Same as Background (Auto)'],
+  ])('labels its unset value with the model the gateway says an unset title runs on (%o)', async (inherited, unsetLabel) => {
+    // The Background row pins another model: the label follows the gateway's
+    // answer (a template or per-harness pin can outrank that row), not the row.
+    seedMc({ agent: { role_models: { background: 'claude-opus-4.8' } } })
+    titlePromptMock.mockImplementation(() => titlePromptAnswer(inherited) as never)
+    wrap('sessions')
+    await waitFor(() => expect(titlePromptMock).toHaveBeenCalled())
+    await openSelect('Title Model')
+    // The open list re-renders once the gateway's answer lands.
+    await waitFor(() => {
+      const list = screen.getAllByRole('listbox').find(l => !l.closest('nav'))!
+      expect(within(list).getAllByRole('option')[0].textContent).toBe(unsetLabel)
+    })
+  })
+
+  it('asks the gateway again once a Background Model save lands', async () => {
+    wrap('models')
+    await waitFor(() => expect(titlePromptMock).toHaveBeenCalledTimes(1))
+    await openSelect('Background Model')
+    fireEvent.click(screen.getByRole('option', { name: 'claude-haiku-4.5' }))
+    await waitFor(() => expect(patchConfigMock).toHaveBeenCalledWith('agent.role_models.background', 'claude-haiku-4.5'))
+    await waitFor(() => expect(titlePromptMock).toHaveBeenCalledTimes(2))
+  })
 })
 
 describe('ChatPanel — About You and Power', () => {

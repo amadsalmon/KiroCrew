@@ -18138,6 +18138,13 @@
         "title_refresh_every_turns": "自动标题刷新间隔（轮）",
         "title_refresh_every_turns_desc": "默认沿用内置计划（第 8 轮和第 24 轮）。每次刷新都会消耗令牌。",
         "title_refresh_every_turns_hint": "每隔设定的轮数重新检查一次自动生成的会话标题，并在话题变化时重命名会话。最短间隔为 4 轮。你自己重命名的标题不会改变。",
+        "title_model": "标题模型",
+        "title_model_hint": "仪表板对话标题使用的模型。未设置时，标题与其他后台任务使用同一个模型，未设置的选项会显示该模型。选择一个模型后，只有标题在该模型上生成。",
+        "title_instructions": "标题说明",
+        "title_instructions_hint": "用你自己的话描述仪表板对话标题应有的样子，例如“以仓库名开头，然后是一个动词”。它只替换内置风格，适用于首个标题和每次刷新。超过 12 个词（中文、日文或泰文为 24 个字符）或写成句子的标题不会被采用，超过 80 个字符的标题会被截断。“查看完整提示词”中显示的规则保持不变，你手动重命名的标题永远不会改变。",
+        "failed_to_load_title_instructions": "无法加载标题说明",
+        "failed_to_save_title_instructions": "无法保存标题说明",
+        "title_prompt_refresh_failed": "无法刷新完整提示词和标题模型的未设置选项，因此它们可能不是最新的。",
         "title_refresh_default": "默认",
         "failed_to_save_title_refresh": "无法保存标题刷新设置",
         "sessions_per_creator": "每个创建者的会话数",
@@ -18272,6 +18279,10 @@
         "optimize_prompt_model_hint": "“优化提示词”使用的模型。“与后台相同”让它使用后台工作所用的模型；选择一个模型则只让“优化提示词”在该模型上运行。",
         "optimize_prompt_effort": "优化提示词推理强度",
         "optimize_prompt_effort_hint": "“优化提示词”使用的推理强度。“与后台相同”使用“模型”中的后台推理强度。仅对具备推理能力的模型生效。",
+        "same_as_background_model": "与后台相同（{{model}}）",
+        "same_as_background_auto": "与后台相同（自动）",
+        "same_as_background_effort": "与后台相同（{{effort}}）",
+        "same_as_background_model_default": "与后台相同（模型默认）",
         "same_as_background": "与后台相同",
         "show_optimize_prompt": "显示优化提示词",
         "show_optimize_prompt_desc": "在消息输入框的菜单中显示“优化提示词”，并让 {{chord}} 优化你输入的内容。关闭后会隐藏它，“发送前优化提示词”也随之停用。",
@@ -19165,6 +19176,11 @@
         "recordMetricsEnvPinned": "环境变量 {{envVar}} 已锁定此设置。从环境中移除该变量后才能在此更改。",
         "recordMetricsOverlayPinned": "config.local.json 中的某个条目已锁定此设置。移除该条目后才能在此更改。",
         "recordMetricsStatusUnavailable": "无法加载指标记录设置。加载完成前开关保持锁定。"
+      },
+      "promptInstructionsEditor": {
+        "save": "保存",
+        "reset_to_default": "恢复默认",
+        "see_the_full_prompt": "查看完整提示词"
       },
       "postureDisclosure": {
         "filter": "筛选 {{label}}",

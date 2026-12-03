@@ -11,6 +11,7 @@ import type { DashboardConfig } from '../chat/ChatSettings'
 import { api } from '../../api/client'
 import { apiErrorCode } from '../../api/apiError'
 import { setConfigPathValue, type useOptimisticConfigPaths } from './useOptimisticConfigPaths'
+import { sameAsBackgroundModelLabels } from './backgroundFollowerLabels'
 import { useAvailableModelsQuery } from '../../hooks/useAvailableModels'
 import { EFFORT_LEVELS, effortLabel, modelSupportsEffort } from '../../lib/effort'
 import { normalizeModelKey } from '../../lib/model'
@@ -469,9 +470,17 @@ export function useChatPanelModelDefaults({
   const subagentModelOpts = roleModelOptions(shownSubagentModel, subagentModel)
   const fallbackOpts = fallbackModelOptions(shownFallbackModel, fallbackModel)
   const refusalFallbackOpts = fallbackModelOptions(shownRefusalFallbackModel, refusalFallbackModel)
-  const backgroundModelMut = useMutation(
-    optimisticConfigOpts('agent.role_models.background', () => i18nT('pages.settings.chatPanel.failed_to_save_role_model'))
+  const backgroundModelSaveOpts = optimisticConfigOpts(
+    'agent.role_models.background', () => i18nT('pages.settings.chatPanel.failed_to_save_role_model'),
   )
+  const backgroundModelMut = useMutation({
+    ...backgroundModelSaveOpts,
+    // An unset Title Model runs on this pin, so its label re-asks.
+    onSuccess: (data: unknown, v: string, token: number) => {
+      qc.invalidateQueries({ queryKey: ['title-prompt'] })
+      return backgroundModelSaveOpts.onSuccess(data, v, token)
+    },
+  })
   const subagentModelMut = useMutation(
     optimisticConfigOpts('agent.role_models.subagent', () => i18nT('pages.settings.chatPanel.failed_to_save_role_model'))
   )
@@ -526,6 +535,22 @@ export function useChatPanelModelDefaults({
   const optimizerEffortMut = useMutation(
     optimisticConfigOpts('agent.role_efforts.optimizer', () => i18nT('pages.settings.chatPanel.failed_to_save_role_effort'))
   )
+
+  // Dashboard chat titles' model, built like Optimize prompt's. Unset, a title
+  // sends no model and runs on the model the background session started on. The
+  // gateway answers which one (`GET /api/chat/title-prompt`'s `inherited_model`,
+  // from that session's own start path), so the unset option names it without
+  // rebuilding the order here. The query is the one Title Instructions reads; a
+  // Background Model save and every config refresh frame (`serverState.ts`) ask
+  // it again. Titles take no effort of their own; they run at the Background effort.
+  const titlePromptQ = useQuery({ queryKey: ['title-prompt'], queryFn: () => api.titlePrompt() })
+  const titleModel = mcCfg?.agent?.role_models?.title || 'auto'
+  const shownTitleModel = overlay.shown('agent.role_models.title', titleModel)
+  const titleModelOpts = roleModelOptions(shownTitleModel, titleModel)
+  const titleModelLabels = sameAsBackgroundModelLabels(titleModelOpts, titlePromptQ.data?.inherited_model)
+  const titleModelMut = useMutation(
+    optimisticConfigOpts('agent.role_models.title', () => i18nT('pages.settings.chatPanel.failed_to_save_role_model'))
+  )
   return {
     availableModelsQ, availableModels, selectedModelIds, modelPickerSummary, toggleVisibleModel,
     selectAllModels, deselectAllModels, shownDefaultModel, modelOptions, defaultModelMut, agentsQ,
@@ -538,6 +563,6 @@ export function useChatPanelModelDefaults({
     memberEffortPinOverrides, showEffortPinNotice, resolvedEffortLabel, clearAgentEffortPinMut,
     clearAgentEffortPinError, shownOptimizerModel, optimizerModelOpts, optimizerModelLabels,
     optimizerModelMut, shownOptimizerEffort, optimizerEffortLabels, optimizerEffortSupported,
-    optimizerEffortMut,
+    optimizerEffortMut, shownTitleModel, titleModelOpts, titleModelLabels, titleModelMut,
   }
 }
